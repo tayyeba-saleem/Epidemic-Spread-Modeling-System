@@ -30,7 +30,7 @@ function App() {
       setLoading(true);
       try {
         const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
-        const endpoint = modelType === 'SIR' ? `${API_BASE_URL}/simulate/sir` : `${API_BASE_URL}/simulate/seir`;
+        const endpoint = modelType === 'SIR' ? `${API_BASE_URL}/api/simulate/sir` : `${API_BASE_URL}/api/simulate/seir`;
         
         const payload = {
           ...params,

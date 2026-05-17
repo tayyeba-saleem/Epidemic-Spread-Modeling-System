@@ -40,7 +40,7 @@ class SEIRParams(BaseModel):
     is_reactive: bool = False
     reactive_k: float = 0.0
 
-@app.post("/simulate/sir")
+@app.post("/api/simulate/sir")
 def simulate_sir(params: SIRParams):
     effective_beta = params.beta * (1.0 - params.lockdown_effect)
     result = run_sir(
@@ -56,7 +56,7 @@ def simulate_sir(params: SIRParams):
     )
     return result
 
-@app.post("/simulate/seir")
+@app.post("/api/simulate/seir")
 def simulate_seir(params: SEIRParams):
     effective_beta = params.beta * (1.0 - params.lockdown_effect)
     result = run_seir(
